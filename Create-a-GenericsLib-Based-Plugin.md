@@ -28,7 +28,7 @@ In order to fully utilize GenericsLib features, Bukkit plugins should extend the
             // com.jcwhatever.bukkit.generic.commands.AbstractCommandHandler
             registerCommands(new CommandHandler());
 
-            // A utility method that excepts and registers one or 
+            // A utility method that accepts and registers one or 
             // more event listeners to register.
             registerEventListeners(new BukkitEventListener1(), 
                                    new BukkitEventListener2());
