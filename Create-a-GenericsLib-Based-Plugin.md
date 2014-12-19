@@ -66,7 +66,11 @@ In order to fully utilize GenericsLib features, Bukkit plugins should extend the
     }
 
 ## The isLoaded Method
-The GenericsPlugin class adds the `isLoaded` method to the plugin. This normally returns the result from the plugins `isEnabled` method. However, if your plugin will not be ready by the time the `onEnablePlugin` method completes, you can override the `isLoaded` method to ensure it only returns true when ready. The plugin not being ready by the time the `onEnablePlugin` method is complete can occur if loading is done on a separate thread or is scheduled to be performed later. The `isLoaded` method should be used instead of `isEnabled` when checking other GenericsPlugin based plugins. In addition, the scripting API includes an API for script dependencies. If a script is dependent on your plugin, the `isLoaded` method is used to ensure the script is not run until your plugin is ready.
+The GenericsPlugin class adds the `isLoaded` method to the plugin. This normally returns the result from the plugins `isEnabled` method. However, if your plugin will not be ready by the time the `onEnablePlugin` method completes, you can override the `isLoaded` method to ensure it only returns true when ready. 
+
+The plugin not being ready by the time the `onEnablePlugin` method is complete can occur if loading is done on a separate thread or is scheduled to be performed later. 
+
+The `isLoaded` method should be used instead of `isEnabled` when checking other GenericsPlugin based plugins. In addition, the scripting API includes an API for script dependencies. If a script is dependent on your plugin, the `isLoaded` method is used to ensure the script is not run until your plugin is ready.
 
     @Override
     public boolean isLoaded() {
