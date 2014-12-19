@@ -1,4 +1,4 @@
-In order to fully utilize GenericsLib features, Bukkit plugins should extend the abstract class GenericsPlugin. Extending this class automatically registers your plugin as a GenericsLib plugins and provides plugin specific services.
+In order to fully utilize GenericsLib features, Bukkit plugins should extend the abstract class GenericsPlugin. Extending this class automatically registers your plugin as a GenericsLib plugin and provides plugin specific services.
 
     import com.jcwhatever.bukkit.generic.GenericsPlugin;
     import com.jcwhatever.bukkit.generic.storage.IDataNode;
@@ -28,9 +28,10 @@ In order to fully utilize GenericsLib features, Bukkit plugins should extend the
             // com.jcwhatever.bukkit.generic.commands.AbstractCommandHandler
             registerCommands(new CommandHandler());
 
-            // A utility method that excepts and registers one or more event listeners
-            // to register.
-            registerEventListeners(new BukkitEventListener1(), new BukkitEventListener2());
+            // A utility method that excepts and registers one or 
+            // more event listeners to register.
+            registerEventListeners(new BukkitEventListener1(), 
+                                   new BukkitEventListener2());
 
             // Retrieving the plugins config data file
             IDataNode config = getDataNode();
