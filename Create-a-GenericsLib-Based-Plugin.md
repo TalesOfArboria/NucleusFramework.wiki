@@ -1,5 +1,3 @@
-# Create a GenericsLib Based Plugin
-
 In order to fully utilize GenericsLib features, Bukkit plugins should extend the abstract class GenericsPlugin. Extending this class automatically registers your plugin as a GenericsLib plugins and provides plugin specific services.
 
     import com.jcwhatever.bukkit.generic.GenericsPlugin;
