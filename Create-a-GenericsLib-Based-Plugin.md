@@ -4,9 +4,8 @@ In order to fully utilize GenericsLib features, Bukkit plugins should extend the
     import com.jcwhatever.bukkit.generic.storage.IDataNode;
     import com.jcwhatever.bukkit.generic.language.LanguageManager;
     import com.jcwhatever.bukkit.generic.messaging.IMessenger;
+    import com.jcwhatever.bukkit.generic.commands.CommandDispatcher;
     
-    import com.mynamespace.commands.CommandHandler;
-
     import org.bukkit.ChatColor;
 
     public class MyPlugin extends GenericsPlugin {
@@ -24,9 +23,11 @@ In order to fully utilize GenericsLib features, Bukkit plugins should extend the
         @Override
         protected void onEnablePlugin() {
 
-            // registering your command handler that extends
-            // com.jcwhatever.bukkit.generic.commands.AbstractCommandHandler
-            registerCommands(new CommandHandler());
+            // registering your command dispatcher and commands
+            CommandDispatcher commands = new CommandDispatcher(this);
+            commands.registerCommand(MyCommand.class);
+
+            registerCommands(commands);
 
             // A utility method that accepts and registers one or 
             // more event listeners to register.
