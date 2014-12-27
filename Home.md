@@ -1,8 +1,8 @@
-# GenericsLib for Spigot 1.8 wiki
+# NucleusFramework for Spigot 1.8 wiki
 ***
 
-## What is GenericsLib
-GenericsLib is a rapid development library and centralized plugin service provider for Bukkit/Spigot based Minecraft plugins. The library is _currently under development_ and has not been released yet.
+## What is NucleusFramework
+Nucleus is a rapid development library and centralized plugin service provider for Bukkit/Spigot based Minecraft plugins. The library is _currently under development_ and has not been released yet.
 
 ## Key Services and Features
 
@@ -20,7 +20,7 @@ Allows any plugin to find a region based on location and possibly use the region
 
 **Jails**
 
-GenericsLib has a default implementation of a JailManager, but any plugin can create a new instance to use exclusively. The centralized jail management allows multiple plugins that use GenericsLib to easily find and use the servers jail.
+Nucleus has a default implementation of a JailManager, but any plugin can create a new instance to use exclusively. The centralized jail management allows multiple plugins that use Nucleus to easily find and use the servers jail.
 
 **Item Bank**
 
@@ -28,15 +28,15 @@ The item bank is a repository of items for a player. If a plugin needs to be sur
 
 **Language Localization**
 
-This is probably something that most developers don't even think about, or are hesitant to implement because of the extra hassle. While it's still easier to simply hard code text, GenericsLib offers a way to localize text that makes it easier to develop and maintain.
+This is probably something that most developers don't even think about, or are hesitant to implement because of the extra hassle. While it's still easier to simply hard code text, Nucleus offers a way to localize text that makes it easier to develop and maintain.
 
 By localizing the text in your plugin, you make it easier to change the language or even just make adjustments to what the plugin messages say.
 
 **Scripting**
 
-GenericsLib provides centralized script and script engine management. It allows adding new script engines by simply adding the engine jar to the plugins/GenericsLib/scripts/engines folder. It also allows plugins to register script API's so that they can be easily accessed by the scripts that need them. 
+Nucleus provides centralized script and script engine management. It allows adding new script engines by simply adding the engine jar to the plugins/NucleusFramework/scripts/engines folder. It also allows plugins to register script API's so that they can be easily accessed by the scripts that need them. 
 
-GenericsLib maintains a single instance of a scripting engine (per engine), and uses scopes to separate different scripts. Scripts that should not be parsed can be placed into the plugins/GenericsLib/scripts/includes folder and access by including them in the automatically parsed scripts. This allows better structuring and organizing of scripts.
+Nucleus maintains a single instance of a scripting engine (per engine), and uses scopes to separate different scripts. Scripts that should not be parsed can be placed into the plugins/NucleusFramework/scripts/includes folder and access by including them in the automatically parsed scripts. This allows better structuring and organizing of scripts.
 
 Scripts can also be reloaded without restarting the server. (Assuming the scripts use properly implemented script API's to insert scripted objects into Java's side)
 
@@ -54,17 +54,17 @@ Instead of worrying about when a player clicks a sign and parsing out the header
 
 **Kits**
 
-While you can easily implement the GenericsLibs Kit library for your plugins own use, GenericsLib also has its own  kit manager and commands to allow server operators to create kits in a central location that they can use in any plugin that uses the GenericsLib kit manager. This can reduce the amount of time spent creating or changing the same kit that is used in multiple plugins.
+While you can easily implement the Nucleus Kit library for your plugins own use, Nucleus also has its own kit manager and commands to allow server operators to create kits in a central location that they can use in any plugin that uses the Nucleus kit manager. This can reduce the amount of time spent creating or changing the same kit that is used in multiple plugins.
 
 **Permissions**
 
-GenericsLib does not implement permissions but provides an interface for connecting permissions plugins. The library already includes an interface for Vault. In addition, the permissions library can register permissions in batches to improve performance. As of this writing, registering a permission with Bukkit causes a recalculation that can cause incredible startup performance issues. If you have to register a large number of permissions (i.e. per item crafting permissions), using the permissions library's batch feature can bypass the per permission calculation and ensure the calculations are performed once the batch operation is complete.
+Nucleus does not implement permissions but provides an interface for connecting permissions plugins. The library already includes an interface for Vault. In addition, the permissions library can register permissions in batches to improve performance. As of this writing, registering a permission with Bukkit causes a recalculation that can cause incredible startup performance issues. If you have to register a large number of permissions (i.e. per item crafting permissions), using the permissions library's batch feature can bypass the per permission calculation and ensure the calculations are performed once the batch operation is complete.
 
 **Too many other utilities**
 
 And of course, there are the many many utilities provided.
 
-As a plugin developer, by taking advantage of the centralized services and features of GenericsLib you can make your plugins more convenient to use and easier to make.
+As a plugin developer, by taking advantage of the centralized services and features of Nucleus you can make your plugins more convenient to use and easier to make.
 
 
 
