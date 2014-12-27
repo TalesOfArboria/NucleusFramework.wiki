@@ -1,4 +1,4 @@
-# NucleusFramework for Spigot 1.8 wiki
+# NucleusFramework wiki
 ***
 
 ## What is NucleusFramework
@@ -12,7 +12,7 @@ The command library was designed to take care of most of the leg work of impleme
 
 **Centralized Region management**
 
-GenericsLib comes with abstract regions designed to work with the global region manager which automatically register the region and provides methods for handling player enter and leave events in the region. There are also abstract regions for dynamically building inside a region, saving and restoring a region, and creating multiple snapshots of a region.
+Nucleus comes with abstract regions designed to work with the global region manager which automatically register the region and provides methods for handling player enter and leave events in the region. There are also abstract regions for dynamically building inside a region, saving and restoring a region, and creating multiple snapshots of a region.
 
 The centralized region management allows a single instance to perform efficient region lookups, instead of having multiple plugins competing for CPU time to perform the same task.
 
