@@ -1,2 +1,2 @@
-[Home](https://github.com/JCThePants/GenericsLib/wiki)
-* [Create a GenericsLib Based Plugin](https://github.com/JCThePants/GenericsLib/wiki/Create-a-GenericsLib-Based-Plugin)
+[Home](https://github.com/JCThePants/NucleusFramework/wiki)
+* [Create a Nucleus based plugin](https://github.com/JCThePants/NucleusFramework/wiki/Create-a-Nucleus-Based-Plugin)
