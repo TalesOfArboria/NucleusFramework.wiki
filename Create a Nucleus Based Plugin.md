@@ -1,14 +1,14 @@
-In order to fully utilize GenericsLib features, Bukkit plugins should extend the abstract class GenericsPlugin. Extending this class automatically registers your plugin as a GenericsLib plugin and provides plugin specific services.
+In order to fully utilize Nucleus features, Bukkit plugins should extend the abstract class NucleusPlugin. Extending this class automatically registers your plugin as a Nucleus plugin and provides plugin specific services.
 
-    import com.jcwhatever.bukkit.generic.GenericsPlugin;
-    import com.jcwhatever.bukkit.generic.storage.IDataNode;
-    import com.jcwhatever.bukkit.generic.language.LanguageManager;
-    import com.jcwhatever.bukkit.generic.messaging.IMessenger;
-    import com.jcwhatever.bukkit.generic.commands.CommandDispatcher;
+    import com.jcwhatever.nucleus.NucleusPlugin;
+    import com.jcwhatever.nucleus.storage.IDataNode;
+    import com.jcwhatever.nucleus.language.LanguageManager;
+    import com.jcwhatever.nucleus.messaging.IMessenger;
+    import com.jcwhatever.nucleus.commands.CommandDispatcher;
     
     import org.bukkit.ChatColor;
 
-    public class MyPlugin extends GenericsPlugin {
+    public class MyPlugin extends NucleusPlugin {
 
         @Override
         public String getChatPrefix() {
@@ -68,11 +68,11 @@ In order to fully utilize GenericsLib features, Bukkit plugins should extend the
     }
 
 ## The isLoaded Method
-The GenericsPlugin class adds the `isLoaded` method to the plugin. This normally returns the result from the plugins `isEnabled` method. However, if your plugin will not be ready by the time the `onEnablePlugin` method completes, you can override the `isLoaded` method to ensure it only returns true when ready. 
+The NucleusPlugin class adds the `isLoaded` method to the plugin. This normally returns the result from the plugins `isEnabled` method. However, if your plugin will not be ready by the time the `onEnablePlugin` method completes, you can override the `isLoaded` method to ensure it only returns true when ready. 
 
 The plugin not being ready by the time the `onEnablePlugin` method is complete can occur if loading is done on a separate thread or is scheduled to be performed later. 
 
-The `isLoaded` method should be used instead of `isEnabled` when checking other GenericsPlugin based plugins. In addition, the scripting API includes an API for script dependencies. If a script is dependent on your plugin, the `isLoaded` method is used to ensure the script is not run until your plugin is ready.
+The `isLoaded` method should be used instead of `isEnabled` when checking other NucleusPlugin based plugins. In addition, the scripting API includes an API for script dependencies. If a script is dependent on your plugin, the `isLoaded` method is used to ensure the script is not run until your plugin is ready.
 
     @Override
     public boolean isLoaded() {
