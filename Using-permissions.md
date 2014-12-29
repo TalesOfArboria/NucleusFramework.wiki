@@ -8,9 +8,11 @@ The permissions provider can be accessed using the Permissions static methods. T
     --------
 
     /*
-     * Dynamically registering a permission. (Using the plugin.yml recommended for non-dynamic permissions)
+     * Dynamically registering a permission. 
+     * (Using the plugin.yml recommended for non-dynamic permissions)
      */
-    final IPermission parentPermission = Permissions.register("permissionName", PermissionDefault.OP);
+    final IPermission parentPermission = 
+              Permissions.register("permissionName", PermissionDefault.OP);
     
     /*
      * Register large amounts or unknown amounts of permissions
@@ -21,15 +23,15 @@ The permissions provider can be accessed using the Permissions static methods. T
         public void run() {
             for (int i=0; i < 1000; i++) {
                 IPermission permission = 
-                                Permissions.register("permission" + i, PermissionDefault.OP);
+                      Permissions.register("permission" + i, PermissionDefault.OP);
                 Permissions.addParent(permission, parentPermission, true);
             }
         }
     });
 
     /*
-     *  Make sure the permission provider has group permission support before using
-     *  group permissions.
+     *  Make sure the permission provider has group permission 
+     *  support before using group permissions.
      */
     boolean hasGroupSupport = Permissions.hasGroupSupport();
     if (hasGroupSupport) {
