@@ -67,6 +67,4 @@ However, to make things easier, a static utility class is also provided. The fol
     Economy.transfer(fromAccount, toAccount, 10.0D);
     
  
-
-
-    
+Note that due to incompatibilities with Vault's economy API and the Nucleus economy API, banks are not supported, even if the underlying economy supports it. If you need bank support, you can use the Nucleus economy or you may need to find/make an economy provider interface for your preferred plugin.
