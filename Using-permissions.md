@@ -42,8 +42,7 @@ The permissions provider can be accessed using the Permissions static methods. T
        boolean hasPermission = Permissions.has(player, "permissionName");
     }
 
-    
-    
+Due to incompatibilities between Vaults API and the Nucleus API, world permissions support through Vault is not supported.
 
 
     
