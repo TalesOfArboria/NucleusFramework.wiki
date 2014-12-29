@@ -2,8 +2,8 @@ Nucleus does not provide its own permissions management. However it does have pr
 
 The permissions provider can be accessed using the Permissions static methods. The following are examples:
 
-    com.jcwhatever.nucleus.permissions.Permissions
-    com.jcwhatever.nucleus.permissions.IPermission
+    import com.jcwhatever.nucleus.permissions.Permissions
+    import com.jcwhatever.nucleus.permissions.IPermission
 
     --------
 
@@ -35,7 +35,8 @@ The permissions provider can be accessed using the Permissions static methods. T
      */
     boolean hasGroupSupport = Permissions.hasGroupSupport();
     if (hasGroupSupport) {
-        boolean hasGroupPermission = Permissions.hasGroup(player, "groupPermissionName");
+        boolean hasGroupPermission = 
+                      Permissions.hasGroup(player, "groupPermissionName");
     }
     else {
        boolean hasPermission = Permissions.has(player, "permissionName");
