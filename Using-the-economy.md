@@ -1,4 +1,4 @@
-Nucleus has a simple economy built in for when no other provider is available. If Vault is installed and vault has detected an economy provider, then the vault provider is used. A custom provider can also be installed by the server operator.
+Nucleus has a simple economy built in for when no other provider is available. If Vault is installed and has detected an economy provider, then the vault provider is used. A custom provider can also be installed by the server operator.
 
 The economy provider can be accessed using: 
 
