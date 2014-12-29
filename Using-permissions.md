@@ -2,8 +2,8 @@ Nucleus does not provide its own permissions management. However it does have pr
 
 The permissions provider can be accessed using the Permissions static methods. The following are examples:
 
-    import com.jcwhatever.nucleus.permissions.Permissions
-    import com.jcwhatever.nucleus.permissions.IPermission
+    import com.jcwhatever.nucleus.utils.Permissions
+    import com.jcwhatever.nucleus.providers.permissions.IPermission
 
     --------
 
