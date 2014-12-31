@@ -1,5 +1,7 @@
 In order to fully utilize Nucleus features, Bukkit plugins should extend the abstract class NucleusPlugin. Extending this class automatically registers your plugin as a Nucleus plugin and provides plugin specific services.
 
+The plugin is still a Bukkit plugin. It is simply being extended by Nucleus.
+
     import com.jcwhatever.nucleus.NucleusPlugin;
     import com.jcwhatever.nucleus.storage.IDataNode;
     import com.jcwhatever.nucleus.language.LanguageManager;
