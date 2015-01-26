@@ -78,7 +78,7 @@ The `isLoaded` method should be used instead of `isEnabled` when checking other 
 
     @Override
     public boolean isLoaded() {
-        return isMyPluginReady;
+        return super.isLoaded() && isMyPluginReady;
     }
 
 ## The Constructor
