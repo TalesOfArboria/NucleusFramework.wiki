@@ -4,8 +4,8 @@ The plugin is still a Bukkit plugin. It is simply being extended by Nucleus.
 
     import com.jcwhatever.nucleus.NucleusPlugin;
     import com.jcwhatever.nucleus.storage.IDataNode;
-    import com.jcwhatever.nucleus.language.LanguageManager;
-    import com.jcwhatever.nucleus.messaging.IMessenger;
+    import com.jcwhatever.nucleus.managed.language.ILanguageContext;
+    import com.jcwhatever.nucleus.managed.messaging.IMessenger;
     import com.jcwhatever.nucleus.commands.CommandDispatcher;
     
     import org.bukkit.ChatColor;
@@ -59,8 +59,8 @@ The plugin is still a Bukkit plugin. It is simply being extended by Nucleus.
              * (And of course the message would have color in it)
              */
 
-            // Retrieve the plugins language manager used for localization.
-            LanguageManager lang = getLanguageManager();
+            // Retrieve the plugins language context used for localization.
+            ILanguageContext lang = getLanguageContext();
         }
 
         @Override
