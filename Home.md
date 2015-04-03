@@ -16,15 +16,22 @@ Nucleus comes with abstract regions designed to work with the global region mana
 
 The centralized region management allows a single instance to perform efficient region lookups, instead of having multiple plugins competing for CPU time to perform the same task.
 
-Allows any plugin to find a region based on location and possibly use the region for its own purposes (the global manager only returns readonly region instances). An example of this would be a store plugin whose owner is set by the owner of a region created by a region rental plugin. Neither plugin has to know the other exists, only that the region exists.
+It also allows any plugin to find a region based on location and possibly use the region for its own purposes (the global manager only returns readonly region instances). An example of this would be a store plugin whose owner is set by the owner of a region created by a region rental plugin. Neither plugin has to know the other exists, only that the region exists.
 
-**Jails**
+**Common provider API's**
 
-Nucleus has a default implementation of a JailManager, but any plugin can create a new instance to use exclusively. The centralized jail management allows multiple plugins that use Nucleus to easily find and use the servers jail.
+Nucleus has API's for different provider services which server owners can change out. Most of the providers have a lightweight default implementation. There are provider API's for the following services:
 
-**Item Bank**
-
-The item bank is a repository of items for a player. If a plugin needs to be sure that an item will be given to a player, even if the player is not online, the item bank is the place to deposit it. On its own, there is not currently a way for players to retrieve items from the item bank except to use an external plugin which can help players retrieve/view the item bank account.
+ * Bank Items - Banking using inventory items
+ * Economy - Currency transactions
+ * Friends - Levels of friendship between players
+ * Jail - A place to keep the misbehaved
+ * Kits - Entity/Player equipment kits
+ * NPC - Non-playable characters
+ * Permissions - How could this not be here.
+ * Player Lookup - Used by plugins to find player names from ID's and vice versa.
+ * Region Selection - Because admins don't need 20 different ways to select a region.
+ * Storage - Disk based data storage
 
 **Language Localization**
 
@@ -51,14 +58,6 @@ The sound manager provides a way of playing and tracking resource pack sounds to
 **Signs**
 
 Instead of worrying about when a player clicks a sign and parsing out the header, the sign library allows you to manage and easily implement new types of clickable signs. The signs can be easily saved, so they can be restored or have the text changed (as in a status sign) while preserving the original information.
-
-**Kits**
-
-While you can easily implement the Nucleus Kit library for your plugins own use, Nucleus also has its own kit manager and commands to allow server operators to create kits in a central location that they can use in any plugin that uses the Nucleus kit manager. This can reduce the amount of time spent creating or changing the same kit that is used in multiple plugins.
-
-**Permissions**
-
-Nucleus does not implement permissions but provides an interface for connecting permissions plugins. The library already includes an interface for Vault. In addition, the permissions library can register permissions in batches to improve performance. As of this writing, registering a permission with Bukkit causes a recalculation that can cause incredible startup performance issues. If you have to register a large number of permissions (i.e. per item crafting permissions), using the permissions library's batch feature can bypass the per permission calculation and ensure the calculations are performed once the batch operation is complete.
 
 **Too many other utilities**
 
