@@ -1,8 +1,8 @@
 Nucleus does not provide its own permissions management. However it does have provider interfaces for permissions. The two included providers are for the basic Bukkit permission system and Vault. A server operator can also install a custom permissions provider.
 
-The permissions provider can be accessed using the Permissions static methods. The following are examples:
+The permissions provider can be accessed using the Permissions static convenience methods. The following are examples:
 
-    import com.jcwhatever.nucleus.utils.Permissions
+    import com.jcwhatever.nucleus.providers.permissions.Permissions
     import com.jcwhatever.nucleus.providers.permissions.IPermission
 
     --------
@@ -18,13 +18,14 @@ The permissions provider can be accessed using the Permissions static methods. T
      * Register large amounts or unknown amounts of permissions
      * in a batch operation to improve performance.
      */
-    Permissions.runBatchOperation(true, new Runnable() {
+    Permissions.runBatchOperation(new Runnable() {
         @Override
         public void run() {
             for (int i=0; i < 1000; i++) {
                 IPermission permission = 
                       Permissions.register("permission" + i, PermissionDefault.OP);
-                Permissions.addParent(permission, parentPermission, true);
+    
+                permission.addParent(parentPermission, true);
             }
         }
     });
